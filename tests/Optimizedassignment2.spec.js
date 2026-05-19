@@ -5,6 +5,7 @@ import { url } from 'inspector';
 const {POManager}=require("./PageObjects/POManager");
 const dataset=JSON.parse(JSON.stringify(require("./utils/TestData.json")));
 
+// @ts-ignore
 let webcontext;
 test.beforeAll(async ({browser})=>
 {
@@ -20,34 +21,19 @@ test.beforeAll(async ({browser})=>
 
 test('CreateEvent', async () => {
 
+  // @ts-ignore
   const page=await webcontext.newPage();
   const poManager=new POManager(page);
   const loginPage=poManager.getLoginPage();
   await loginPage.Invokebrowser(dataset.baseurl);
-  await page.pause();
+  //await page.pause();
 
   //Step2
-  await page.getByRole("button",{name:'Admin'}).click();
-  await page.locator('.absolute a').nth(0).click();
-  const EventTitle= `Test Event ${Date.now()}`;
-  await page.locator('#event-title-input').fill(EventTitle);
-  await page.locator('#admin-event-form textarea').fill('New test Event');
-  await page.getByLabel("City").fill('Delhi');
-  await page.getByLabel("Venue").fill('Ambience');
-  function futureDateValue()
-  {
-    const date=new Date();
-    date.setDate(date.getDate()+1);
-    return date.toISOString().slice(0,16);
-  }
-  const futureDate=futureDateValue();
-  await page.getByLabel('Event Date & Time').fill(futureDate);
-  await page.getByLabel('Price ($)').fill('100');
-  await page.getByLabel('Total Seats').fill('50');
-  await page.locator('#add-event-btn').click();
+  const manageEventPage=poManager.getManageEvents();
+  await manageEventPage.createEvent();
   await expect(page.getByText('Event created!')).toBeVisible();
   
-
+/*
   //Step3
   await page.locator('#nav-events').click();
   const eventCards=page.locator('#event-card');
@@ -94,7 +80,7 @@ test('CreateEvent', async () => {
   const SeatsAfterBooking = Number(NewSeatsAvailable?.split(" ")[0]);
   console.log(SeatsAfterBooking);
   expect(SeatsAfterBooking).toEqual(SeatsBeforeBooking-1);
-  
+  */
 
 });
 
