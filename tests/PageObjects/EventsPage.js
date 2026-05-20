@@ -5,6 +5,7 @@ class EventsPage
         this.page=page;
         this.eventsPage=page.locator('#nav-events');
         this.eventCards=page.locator('#event-card');
+        this.bookingReferenceNumber=page.locator('.booking-ref');
     }
 
     async navigateToEventsPage()

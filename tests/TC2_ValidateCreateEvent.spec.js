@@ -2,6 +2,7 @@
 import { test, expect } from '@playwright/test';
 import { TIMEOUT } from 'dns';
 import { url } from 'inspector';
+import { MyBookingsPage } from './PageObjects/MyBookingsPage';
 const {POManager}=require("./PageObjects/POManager");
 const dataset=JSON.parse(JSON.stringify(require("./utils/TestData.json")));
 
@@ -52,8 +53,8 @@ test('ValidateEventOnEventsPage', async()=>
   await loginPage.Invokebrowser(dataset.baseurl);
   const eventPage=poManager.getEventsPage();
   await eventPage.navigateToEventsPage();
-  await expect(page.locator('#event-card').filter({hasText: EventTitle})).toBeVisible();
-  SeatsAvailable=await page.locator('#event-card').filter({hasText: EventTitle}).locator('span.text-xs').last().textContent();
+  await expect(eventPage.eventCards.filter({hasText: EventTitle})).toBeVisible();
+  SeatsAvailable=await eventPage.eventCards.filter({hasText: EventTitle}).locator('span.text-xs').last().textContent();
   SeatsBeforeBooking = Number(SeatsAvailable?.split(" ")[0]);
   await eventPage.clickBookNow(EventTitle);
   await expect(page.locator('#ticket-count')).toContainText('1');
@@ -72,8 +73,8 @@ test('ValidateBookingEvent', async()=>
   await eventPage.clickBookNow(EventTitle);
   const BookTicketsPage=poManager.getBookTicketsPage();
   await BookTicketsPage.fillDetailsAndBookTickets();
-  await expect(page.locator('.booking-ref')).toBeVisible();
-  BookingRef= await page.locator('.booking-ref').innerText();
+  await expect(eventPage.bookingReferenceNumber).toBeVisible();
+  BookingRef= await eventPage.bookingReferenceNumber.innerText();
 
 });
 
@@ -87,13 +88,16 @@ test('ValidateMyBookings', async()=>
   const myBookingsPage=poManager.getMyBookingsPage();
   await myBookingsPage.navigateToMyBookingsPage();
   await expect(page).toHaveURL(`${dataset.baseurl}/bookings`);
-  await page.locator('#booking-card').first().waitFor();
-  await expect(page.locator('#booking-card').first()).toBeVisible();
-  const BookingCards=page.locator('#booking-card');
   // @ts-ignore
-  await expect(BookingCards.filter({hasText: EventTitle}).locator('.booking-ref')).toContainText(BookingRef);
-  await expect(BookingCards.filter({hasText: EventTitle})).toBeVisible();
-  await expect(BookingCards.filter({hasText: EventTitle}).locator('.text-base')).toContainText(EventTitle);
+  await myBookingsPage.bookingCards.first().waitFor();
+  // @ts-ignore
+  await expect(myBookingsPage.bookingCards.first()).toBeVisible();
+  // @ts-ignore
+  await expect(myBookingsPage.bookingCards.filter({hasText: EventTitle}).locator('.booking-ref')).toContainText(BookingRef);
+  // @ts-ignore
+  await expect(myBookingsPage.bookingCards.filter({hasText: EventTitle})).toBeVisible();
+  // @ts-ignore
+  await expect(myBookingsPage.bookingCards.filter({hasText: EventTitle}).locator('.text-base')).toContainText(EventTitle);
 
 });
 
