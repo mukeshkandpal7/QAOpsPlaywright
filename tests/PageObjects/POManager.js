@@ -3,6 +3,7 @@ const {ManageEvents}=require("./ManageEvents");
 const {EventsPage}=require("./EventsPage");
 const {BookTicketsPage}=require("./BookTicketsPage");
 const {MyBookingsPage}=require("./MyBookingsPage");
+const {HomePage}=require("./HomePage");
 
 class POManager
 {
@@ -14,6 +15,7 @@ class POManager
         this.EventsPage=new EventsPage(page);
         this.BookTicketsPage=new BookTicketsPage(page);
         this.MyBookingsPage=new MyBookingsPage(page);
+        this.HomePage=new HomePage(page);
     }
 
     getLoginPage()
@@ -39,6 +41,11 @@ class POManager
     getMyBookingsPage()
     {
         return this.MyBookingsPage;
+    }
+
+    getHomePage()
+    {
+        return this.HomePage;
     }
 }
 module.exports= {POManager};
