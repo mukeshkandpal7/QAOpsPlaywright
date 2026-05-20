@@ -1,5 +1,8 @@
 const {LoginPage}=require("./LoginPage");
 const {ManageEvents}=require("./ManageEvents");
+const {EventsPage}=require("./EventsPage");
+const {BookTicketsPage}=require("./BookTicketsPage");
+const {MyBookingsPage}=require("./MyBookingsPage");
 
 class POManager
 {
@@ -8,6 +11,9 @@ class POManager
         this.page=page;
         this.loginPage=new LoginPage(page);
         this.ManageEvents=new ManageEvents(page);
+        this.EventsPage=new EventsPage(page);
+        this.BookTicketsPage=new BookTicketsPage(page);
+        this.MyBookingsPage=new MyBookingsPage(page);
     }
 
     getLoginPage()
@@ -18,6 +24,21 @@ class POManager
     getManageEvents()
     {
         return this.ManageEvents;
+    }
+
+    getEventsPage()
+    {
+        return this.EventsPage;
+    }
+
+    getBookTicketsPage()
+    {
+        return this.BookTicketsPage;
+    }
+
+    getMyBookingsPage()
+    {
+        return this.MyBookingsPage;
     }
 }
 module.exports= {POManager};

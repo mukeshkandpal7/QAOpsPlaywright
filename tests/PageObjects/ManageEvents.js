@@ -15,11 +15,10 @@ class ManageEvents
         this.addEventBtn=page.locator('#add-event-btn');
     }
 
-    async createEvent()
+    async createEvent(EventTitle)
     {
         await this.adminbtn.click();
         await this.manageEventBtn.click();
-        const EventTitle= `Test Event ${Date.now()}`;
         await this.eventTitle.fill(EventTitle);
         await this.description.fill('New test Event');
         await this.city.fill('Delhi');
