@@ -6,7 +6,7 @@
       "localStorage": [
         {
           "name": "eventhub_token",
-          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQ2MzUsImVtYWlsIjoibXVrZXNoa2FuZHBhbDdAZ21haWwuY29tIiwiaWF0IjoxNzc5MjcxMzk3LCJleHAiOjE3Nzk4NzYxOTd9.N9j6EBsYUDrl3f2VY7btKT6xOkZggtuyKu1Vx466Dd8"
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQ2MzUsImVtYWlsIjoibXVrZXNoa2FuZHBhbDdAZ21haWwuY29tIiwiaWF0IjoxNzc5Mjc3MjM3LCJleHAiOjE3Nzk4ODIwMzd9.6zo3AetMz4IwBk2TF8dCs-asm_4PBBQXeZfyw0ALQdA"
         }
       ]
     }

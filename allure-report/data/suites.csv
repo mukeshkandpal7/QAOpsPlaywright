@@ -1,0 +1,8 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","811","ValidateSeatsAfterBooking","chromium","2026-05-20","passed","2026-05-20","","TC2_ValidateCreateEvent.spec.js","",""
+"","2351","ValidateEventOnEventsPage","chromium","2026-05-20","passed","2026-05-20","","TC2_ValidateCreateEvent.spec.js","",""
+"","3041","ValidateLogout","chromium","2026-05-20","passed","2026-05-20","","TC3_API_ValidateLogout.spec.js","",""
+"","1910","ValidateBookingEvent","chromium","2026-05-20","passed","2026-05-20","","TC2_ValidateCreateEvent.spec.js","",""
+"","2693","CreateEvent","chromium","2026-05-20","passed","2026-05-20","","TC2_ValidateCreateEvent.spec.js","",""
+"","4652","ValidateLogin","chromium","2026-05-20","passed","2026-05-20","","TC1_ValidateLogin.spec.js","",""
+"","1250","ValidateMyBookings","chromium","2026-05-20","passed","2026-05-20","","TC2_ValidateCreateEvent.spec.js","",""
