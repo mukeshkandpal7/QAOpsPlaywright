@@ -5,10 +5,10 @@ import { url } from 'inspector';
 const {POManager}=require("./PageObjects/POManager");
 const dataset=JSON.parse(JSON.stringify(require("./utils/TestData.json")));
 
-test.only('ValidateLogin', async ({ page }) => {
+test('ValidateLogin', async ({ page }) => {
   const poManager=new POManager(page);
   const loginPage=poManager.getLoginPage();
-  await loginPage.Invokebrowser();
+  await loginPage.Invokebrowser(dataset.baseurl);
   await loginPage.ValidateLogin(dataset.username,dataset.password);
 
   // Expect a title "to contain" a substring.
